@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'cz.aimusicvideo'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'cz.aimusicvideo'
+        minSdk 26
+        targetSdk 35
+        versionCode 24
+        versionName '2.4'
+    }
+}
