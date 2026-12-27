@@ -150,11 +150,10 @@ public class MainActivity extends Activity {
             imageItems.add(new EditedMediaItem.Builder(image).setFrameRate(30).build());
         }
 
-        EditedMediaItemSequence videoSequence = EditedMediaItemSequence.withVideoFrom(imageItems);
+        EditedMediaItemSequence videoSequence = new EditedMediaItemSequence.Builder(imageItems).build();
         EditedMediaItem music = new EditedMediaItem.Builder(MediaItem.fromUri(audio)).build();
-        EditedMediaItemSequence audioSequence = EditedMediaItemSequence
-            .withAudioFrom(java.util.Collections.singletonList(music))
-            .buildUpon()
+        EditedMediaItemSequence audioSequence = new EditedMediaItemSequence.Builder(
+            java.util.Collections.singletonList(music))
             .setIsLooping(true)
             .build();
         Composition composition = new Composition.Builder(videoSequence, audioSequence).build();
